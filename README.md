@@ -1,5 +1,7 @@
 # Cold Night AI Agent
 
+[![build, test and evaluation gate](https://github.com/dkay2017/ColdNightAIAgent/actions/workflows/deploy.yml/badge.svg)](https://github.com/dkay2017/ColdNightAIAgent/actions/workflows/deploy.yml)
+
 **A winter emergency-shelter command centre.** A freezing-night forecast becomes an approved plan — who to find, which bed, which van, which message — in minutes.
 Built for the **Microsoft Agent-a-thon, December 2026** by **Deepak Kumar**, AI Architect · [linkedin.com/in/deepak-k-3294084](https://www.linkedin.com/in/deepak-k-3294084/)
 

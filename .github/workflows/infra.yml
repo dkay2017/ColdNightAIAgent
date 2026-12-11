@@ -13,15 +13,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: azure/login@v2
+      - run: az bicep build --file infra/main.bicep --stdout > /dev/null      # always: the Bicep must compile
+      - name: Azure login (only when the repo has Azure credentials configured)
+        if: ${{ vars.AZURE_CLIENT_ID != '' }}
+        uses: azure/login@v2
         with: { client-id: '${{ vars.AZURE_CLIENT_ID }}', tenant-id: '${{ vars.AZURE_TENANT_ID }}', subscription-id: '${{ vars.AZURE_SUBSCRIPTION_ID }}' }
-      - run: az bicep build --file infra/main.bicep --stdout > /dev/null
-      - run: >
+      - name: What-if
+        if: ${{ vars.AZURE_CLIENT_ID != '' }}
+        run: >
           az deployment sub what-if --location "$LOCATION" --name coldnight-whatif --template-file infra/main.bicep
           --parameters environmentName="$ENV_NAME" location="$LOCATION" staticWebAppLocation="$SWA_LOCATION"
   deploy:
     needs: whatif
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AZURE_CLIENT_ID != ''
     runs-on: ubuntu-latest
     environment: coldnight
     steps:

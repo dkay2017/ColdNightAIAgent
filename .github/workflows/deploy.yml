@@ -19,7 +19,8 @@ jobs:
         with: { name: evidence, path: eval/results }
   deploy:
     needs: test-and-evaluate
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # Deploys only when the repo has Azure credentials configured (repo variable AZURE_CLIENT_ID); otherwise this job is skipped.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AZURE_CLIENT_ID != ''
     runs-on: ubuntu-latest
     env:
       AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
