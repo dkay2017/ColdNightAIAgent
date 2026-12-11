@@ -1,0 +1,10 @@
+8:param capacity int = 50
+31:  sku: { name: 'Standard', capacity: capacity }
+bicep exit 0
+WARNING: PowerShell 7 (`pwsh`) commands found in project. Your computer only has PowerShell 5.1 (`powershell`) installed. azd will use `powershell` but errors may occur.
+  (✓) Done: Azure OpenAI: oai-coldnight-6cwadiwfmzcow (397ms)
+  (✓) Done: Azure AI Services Model Deployment: oai-coldnight-6cwadiwfmzcow/gpt-4.1-mini (1.608s)
+  (✓) Done: Container App: ca-coldnight-api-6cwadiwfmzcow (16.974s)
+SUCCESS: Your application was provisioned in Azure in 1 minute 39 seconds.
+
+[exited with code 0]

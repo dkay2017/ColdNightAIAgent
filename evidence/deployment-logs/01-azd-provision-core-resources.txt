@@ -1,0 +1,34 @@
+87:  name: 'caj-cn-watch-${suffix}'
+bicep exit 0
+To resolve warning, install `pwsh` (https://learn.microsoft.com/powershell/scripting/install/installing-powershell)
+
+
+Provisioning Azure resources (azd provision)
+Provisioning Azure resources can take some time.
+
+Initialize bicep provider
+Reading subscription and location from environment...
+Subscription: DkaySubscription (b5e77c80-223c-4cba-992e-c703545854b4)
+Location: UK South
+
+Creating a deployment plan
+Comparing deployment state
+Validating deployment
+Creating/Updating resources
+  You can view detailed progress in the Azure Portal:
+  https://portal.azure.com/#view/HubsExtension/DeploymentDetailsBlade/~/overview/id/%2Fsubscriptions%2Fb5e77c80-223c-4cba-992e-c703545854b4%2Fproviders%2FMicrosoft.Resources%2Fdeployments%2Fdec2026-1796894196
+
+  (✓) Done: Resource group: rg-coldnight-dec2026 (248ms)
+  (✓) Done: Static Web App: swa-coldnight-6cwadiwfmzcow (1.17s)
+  (✓) Done: Container Registry: crcoldnight6cwadiwfmzcow (310ms)
+  (✓) Done: Azure Cosmos DB: cosmos-coldnight-6cwadiwfmzcow (625ms)
+  (✓) Done: Application Insights: appi-coldnight-6cwadiwfmzcow (22.223s)
+  (✓) Done: Log Analytics workspace: log-coldnight-6cwadiwfmzcow (21.488s)
+  (✓) Done: Key Vault: kv-cn-6cwadiwfmzcow (336ms)
+  (✓) Done: Container Apps Environment: cae-coldnight-6cwadiwfmzcow (2m8.63s)
+
+SUCCESS: Your application was provisioned in Azure in 3 minutes 42 seconds.
+You can view the resources created under the resource group rg-coldnight-dec2026 in Azure Portal:
+https://portal.azure.com/#@/resource/subscriptions/b5e77c80-223c-4cba-992e-c703545854b4/resourceGroups/rg-coldnight-dec2026/overview
+
+[exited with code 0]

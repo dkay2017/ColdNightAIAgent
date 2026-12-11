@@ -1,0 +1,32 @@
+Provisioning Azure resources can take some time.
+
+Initialize bicep provider
+Reading subscription and location from environment...
+Subscription: DkaySubscription (b5e77c80-223c-4cba-992e-c703545854b4)
+Location: UK South
+
+Creating a deployment plan
+Comparing deployment state
+Validating deployment
+Creating/Updating resources
+  You can view detailed progress in the Azure Portal:
+  https://portal.azure.com/#view/HubsExtension/DeploymentDetailsBlade/~/overview/id/%2Fsubscriptions%2Fb5e77c80-223c-4cba-992e-c703545854b4%2Fproviders%2FMicrosoft.Resources%2Fdeployments%2Fdec2026-1796895650
+
+  (✓) Done: Resource group: rg-coldnight-dec2026 (248ms)
+  (✓) Done: Static Web App: swa-coldnight-6cwadiwfmzcow (1.758s)
+  (✓) Done: Azure Cosmos DB: cosmos-coldnight-6cwadiwfmzcow (725ms)
+  (✓) Done: Container Registry: crcoldnight6cwadiwfmzcow (326ms)
+  (✓) Done: Application Insights: appi-coldnight-6cwadiwfmzcow (22.505s)
+  (✓) Done: Log Analytics workspace: log-coldnight-6cwadiwfmzcow (21.49s)
+  (✓) Done: Key Vault: kv-cn-6cwadiwfmzcow (470ms)
+  (✓) Done: Azure OpenAI: oai-coldnight-6cwadiwfmzcow (48.156s)
+  (✓) Done: Azure AI Services Model Deployment: oai-coldnight-6cwadiwfmzcow/gpt-4.1-mini (1.153s)
+  (✓) Done: Container Apps Environment: cae-coldnight-6cwadiwfmzcow (2.029s)
+  (✓) Done: Container App Job: caj-cn-watch-6cwadiwfmzcow (17.355s)
+  (✓) Done: Container App: ca-coldnight-api-6cwadiwfmzcow (16.544s)
+
+SUCCESS: Your application was provisioned in Azure in 2 minutes 8 seconds.
+You can view the resources created under the resource group rg-coldnight-dec2026 in Azure Portal:
+https://portal.azure.com/#@/resource/subscriptions/b5e77c80-223c-4cba-992e-c703545854b4/resourceGroups/rg-coldnight-dec2026/overview
+
+[exited with code 0]

@@ -1,0 +1,124 @@
+{
+  "operationId": "55727fe9609cced689ec81109bc60c31",
+  "items": [
+    {
+      "time": "2026-12-10T21:27:07.8170273Z",
+      "type": "request",
+      "name": "POST /api/plans",
+      "durationMs": 1366.2,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:07.8183076Z",
+      "type": "dependency",
+      "name": "coldnight.plan",
+      "durationMs": 1356.5,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:07.8183179Z",
+      "type": "dependency",
+      "name": "agent.ForecastWatcher",
+      "durationMs": 0.4,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:07.8191274Z",
+      "type": "dependency",
+      "name": "POST /dbs/coldnight/colls/memory/docs",
+      "durationMs": 30.8,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:07.8755661Z",
+      "type": "dependency",
+      "name": "agent.OutreachPlanner",
+      "durationMs": 0.1,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:07.8756727Z",
+      "type": "dependency",
+      "name": "agent.BedMatcher",
+      "durationMs": 0.1,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:07.8757804Z",
+      "type": "dependency",
+      "name": "agent.TransportAndKit",
+      "durationMs": 0.1,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:07.875959Z",
+      "type": "dependency",
+      "name": "agent.Messenger",
+      "durationMs": 1298.7,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:07.8763514Z",
+      "type": "dependency",
+      "name": "POST /openai/deployments/gpt-4.1-mini/chat/completions",
+      "durationMs": 448.5,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:07.8766258Z",
+      "type": "dependency",
+      "name": "POST /openai/deployments/gpt-4.1-mini/chat/completions",
+      "durationMs": 412.6,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:07.8768726Z",
+      "type": "dependency",
+      "name": "POST /openai/deployments/gpt-4.1-mini/chat/completions",
+      "durationMs": 452.0,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:08.2898517Z",
+      "type": "dependency",
+      "name": "POST /openai/deployments/gpt-4.1-mini/chat/completions",
+      "durationMs": 433.0,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:08.3253072Z",
+      "type": "dependency",
+      "name": "POST /openai/deployments/gpt-4.1-mini/chat/completions",
+      "durationMs": 384.4,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:08.3297596Z",
+      "type": "dependency",
+      "name": "POST /openai/deployments/gpt-4.1-mini/chat/completions",
+      "durationMs": 468.4,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:08.7102858Z",
+      "type": "dependency",
+      "name": "POST /openai/deployments/gpt-4.1-mini/chat/completions",
+      "durationMs": 433.9,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:08.7234186Z",
+      "type": "dependency",
+      "name": "POST /openai/deployments/gpt-4.1-mini/chat/completions",
+      "durationMs": 418.7,
+      "success": "True"
+    },
+    {
+      "time": "2026-12-10T21:27:08.798647Z",
+      "type": "dependency",
+      "name": "POST /openai/deployments/gpt-4.1-mini/chat/completions",
+      "durationMs": 375.5,
+      "success": "True"
+    }
+  ]
+}

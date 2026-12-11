@@ -1,0 +1,33 @@
+name: infrastructure
+on:
+  push: { branches: [main], paths: ['infra/**'] }
+  pull_request: { paths: ['infra/**'] }
+  workflow_dispatch:
+permissions: { id-token: write, contents: read }
+env:
+  ENV_NAME: ${{ vars.AZURE_ENV_NAME || 'dec2026' }}
+  LOCATION: ${{ vars.AZURE_LOCATION || 'uksouth' }}
+  SWA_LOCATION: ${{ vars.STATIC_WEB_APP_LOCATION || 'centralus' }}
+jobs:
+  whatif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with: { client-id: '${{ vars.AZURE_CLIENT_ID }}', tenant-id: '${{ vars.AZURE_TENANT_ID }}', subscription-id: '${{ vars.AZURE_SUBSCRIPTION_ID }}' }
+      - run: az bicep build --file infra/main.bicep --stdout > /dev/null
+      - run: >
+          az deployment sub what-if --location "$LOCATION" --name coldnight-whatif --template-file infra/main.bicep
+          --parameters environmentName="$ENV_NAME" location="$LOCATION" staticWebAppLocation="$SWA_LOCATION"
+  deploy:
+    needs: whatif
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: coldnight
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with: { client-id: '${{ vars.AZURE_CLIENT_ID }}', tenant-id: '${{ vars.AZURE_TENANT_ID }}', subscription-id: '${{ vars.AZURE_SUBSCRIPTION_ID }}' }
+      - run: >
+          az deployment sub create --location "$LOCATION" --name coldnight-${{ github.run_number }} --template-file infra/main.bicep
+          --parameters environmentName="$ENV_NAME" location="$LOCATION" staticWebAppLocation="$SWA_LOCATION"

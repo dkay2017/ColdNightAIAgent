@@ -1,0 +1,8 @@
+SUCCESS: Your application was deployed to Azure in 1 minute 20 seconds.
+/ Running ..| Running ..[KJob caj-cn-watch-6cwadiwfmzcow now runs crcoldnight6cwadiwfmzcow.azurecr.io/cold-night/api-dec2026:azd-deploy-
+hero        total 2807 ms | polished 9 of 9 | rejected 0 | tokens 813 + 314
+surge       total 1597 ms | polished 9 of 9 | rejected 0 | tokens 813 + 310
+noforecast  total 1967 ms | polished 9 of 9 | rejected 0 | tokens 812 + 304
+hero        total 1575 ms | polished 9 of 9 | rejected 0 | tokens 813 + 311
+
+[exited with code 0]

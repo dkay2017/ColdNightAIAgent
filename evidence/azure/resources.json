@@ -1,0 +1,79 @@
+[
+  {
+    "kind": null,
+    "location": "centralus",
+    "name": "swa-coldnight-6cwadiwfmzcow",
+    "sku": "Standard",
+    "type": "Microsoft.Web/staticSites"
+  },
+  {
+    "kind": null,
+    "location": "uksouth",
+    "name": "id-coldnight-6cwadiwfmzcow",
+    "sku": null,
+    "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+  },
+  {
+    "kind": null,
+    "location": "uksouth",
+    "name": "log-coldnight-6cwadiwfmzcow",
+    "sku": null,
+    "type": "Microsoft.OperationalInsights/workspaces"
+  },
+  {
+    "kind": "GlobalDocumentDB",
+    "location": "uksouth",
+    "name": "cosmos-coldnight-6cwadiwfmzcow",
+    "sku": null,
+    "type": "Microsoft.DocumentDB/databaseAccounts"
+  },
+  {
+    "kind": null,
+    "location": "uksouth",
+    "name": "crcoldnight6cwadiwfmzcow",
+    "sku": "Basic",
+    "type": "Microsoft.ContainerRegistry/registries"
+  },
+  {
+    "kind": "web",
+    "location": "uksouth",
+    "name": "appi-coldnight-6cwadiwfmzcow",
+    "sku": null,
+    "type": "Microsoft.Insights/components"
+  },
+  {
+    "kind": null,
+    "location": "uksouth",
+    "name": "cae-coldnight-6cwadiwfmzcow",
+    "sku": null,
+    "type": "Microsoft.App/managedEnvironments"
+  },
+  {
+    "kind": null,
+    "location": "uksouth",
+    "name": "ca-coldnight-api-6cwadiwfmzcow",
+    "sku": null,
+    "type": "Microsoft.App/containerApps"
+  },
+  {
+    "kind": null,
+    "location": "uksouth",
+    "name": "kv-cn-6cwadiwfmzcow",
+    "sku": null,
+    "type": "Microsoft.KeyVault/vaults"
+  },
+  {
+    "kind": null,
+    "location": "uksouth",
+    "name": "caj-cn-watch-6cwadiwfmzcow",
+    "sku": null,
+    "type": "Microsoft.App/jobs"
+  },
+  {
+    "kind": "OpenAI",
+    "location": "uksouth",
+    "name": "oai-coldnight-6cwadiwfmzcow",
+    "sku": "S0",
+    "type": "Microsoft.CognitiveServices/accounts"
+  }
+]

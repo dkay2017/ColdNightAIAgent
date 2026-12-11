@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  ColdNight.Core -> C:\Users\User\OneDrive\3-AI- Related\Agemt-a-thon-Sept2026\Agent-a-thon-dec03\Cold Night\src\ColdNight.Core\bin\Debug\net8.0\ColdNight.Core.dll
+  ColdNight.Data -> C:\Users\User\OneDrive\3-AI- Related\Agemt-a-thon-Sept2026\Agent-a-thon-dec03\Cold Night\src\ColdNight.Data\bin\Debug\net8.0\ColdNight.Data.dll
+  ColdNight.App -> C:\Users\User\OneDrive\3-AI- Related\Agemt-a-thon-Sept2026\Agent-a-thon-dec03\Cold Night\src\ColdNight.App\bin\Debug\net8.0\ColdNight.App.dll
+  ColdNight.Tests -> C:\Users\User\OneDrive\3-AI- Related\Agemt-a-thon-Sept2026\Agent-a-thon-dec03\Cold Night\tests\ColdNight.Tests\bin\Debug\net8.0\ColdNight.Tests.dll
+Test run for C:\Users\User\OneDrive\3-AI- Related\Agemt-a-thon-Sept2026\Agent-a-thon-dec03\Cold Night\tests\ColdNight.Tests\bin\Debug\net8.0\ColdNight.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Passed!  - Failed:     0, Passed:    33, Skipped:     0, Total:    33, Duration: 2 s - ColdNight.Tests.dll (net8.0)

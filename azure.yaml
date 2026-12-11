@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+name: cold-night
+metadata:
+  template: cold-night-ai-agent@1.0.0
+
+infra:
+  provider: bicep
+  path: infra
+  module: main
+
+services:
+  api:
+    # Orchestrator, approval gate, ledger, memory. Container App; the image is built in Azure (no local Docker needed).
+    project: src/ColdNight.App
+    language: dotnet
+    host: containerapp
+    docker:
+      path: ./Dockerfile
+      context: ../..
+      remoteBuild: true
+  web:
+    # Coordinator dashboard + evidence page. Static Web App.
+    project: web
+    language: js
+    host: staticwebapp
+    dist: .
+    hooks:
+      prepackage:
+        shell: sh
+        run: ../scripts/ps.sh ../scripts/set-web-config.ps1
+        interactive: false
+
+hooks:
+  predeploy:
+    # Gate only: tests and evaluation must pass. It does NOT rewrite the published evidence files (run scripts/evidence.ps1 yourself, with the model
+    # settings if you want the model results, before deploying the web service).
+    shell: sh
+    run: ./scripts/ps.sh ./scripts/evidence.ps1 -GateOnly
+    interactive: false
+    continueOnError: false
+  postdeploy:
+    shell: sh
+    run: ./scripts/ps.sh ./scripts/post-deploy.ps1
+    interactive: false
+    continueOnError: true

@@ -1,0 +1,13 @@
+PASS  health
+      model: azure-openai:gpt-4.1-mini  store: cosmos
+PASS  build hero plan (awaiting approval, no violations)
+PASS  approval needs a name
+PASS  approve with the hall open
+PASS  record outcome
+PASS  memory has learned
+PASS  ledger has the approval
+PASS  mild night makes no plan
+PASS  dashboard page
+PASS  evidence page
+PASS  evidence data
+All checks passed.

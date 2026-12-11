@@ -1,0 +1,13 @@
+C:\Users\User\AppData\Local\Temp\claude\30233f392a45932f\a91cb1fa-aca5-470e-9f90-93fd9f69a948\scratchpad\collect.py:26: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')
+shot 02-dashboard-hero-plan-before-approval.png 182777
+shot 03-dashboard-hero-approved-hall-and-outcome.png 222595
+shot 04-dashboard-next-night-learned.png 183052
+shot 05-dashboard-replay-real-night-2022.png 185956
+shot 06-dashboard-mild-night-no-activation.png 74392
+shot 07-dashboard-surge-80-people.png 179868
+shot 08-dashboard-pets-heavy.png 179540
+shot 09-evidence-page.png 221012
+shot 10-azure-resources-security-roles.png 119973
+shot 11-azure-appinsights-trace.png 13446
+azure facts collected: 11 resources; 0 trace items; {'request': 94, 'dependency': 2461, 'trace': 8746, 'customMetric': 2301}

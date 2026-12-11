@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cold Night AI Agent — Coordinator dashboard</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div><b>❄ Cold Night AI Agent</b><br><small>Winter emergency-shelter command centre · Agent-a-thon December 2026</small></div>
+<nav><a class="on" href="index.html">Coordinator</a><a href="evidence.html">Evidence</a></nav></header>
+<main>
+<div class="card"><h2>1 · Build tonight's plan</h2>
+<div class="row">
+ <label>Night <select id="scn"></select></label>
+ <label>Weather <select id="src"><option value="synthetic">Synthetic cold night (use this for the demo)</option><option value="live">Live forecast (real, today: often too warm to activate)</option><option value="replay">Replay a real cold night (12 Dec 2022)</option></select></label>
+ <button id="run">Build plan</button><span id="status" class="muted"></span>
+</div><small class="muted" id="note"></small>
+<p class="warn" style="margin-top:10px">People, shelters and reports are synthetic and shown as IDs. Nothing is sent until a named person approves.</p></div>
+
+<div id="out" hidden>
+ <div id="banner" class="banner"></div>
+ <div id="nothing" class="card" hidden><h2>Nothing to do tonight — and that is the right answer</h2><p>The forecast is above the cold-night trigger, so the system builds <b>no plan, opens no beds and sends no messages</b>. It only activates when it is cold enough.</p><p><b>To see a full plan:</b> set <b>Weather</b> to <b>“Synthetic cold night”</b> or <b>“Replay a real cold night (12 Dec 2022)”</b> and press <b>Build plan</b>.</p></div>
+ <div class="kpi" style="margin-top:12px" id="kpi"></div>
+
+ <div class="card" id="decide"><h2>2 · Coordinator decision</h2>
+  <div id="proposal"></div>
+  <div class="row" style="margin-top:8px"><input id="who" placeholder="Your name (required)" value="Sam">
+   <input id="note2" placeholder="Note or reason" size="34">
+   <button id="approve">Approve plan</button><button id="approveHall" class="sec">Approve and open the hall</button><button id="reject" class="bad">Reject</button></div>
+  <div id="decision" style="margin-top:8px"></div></div>
+
+ <div class="grid2">
+  <div class="card"><h2>Who gets a bed</h2><div class="scroll"><table id="beds"></table></div></div>
+  <div class="card"><h2>Who is not placed, and why</h2><div class="scroll"><table id="unm"></table></div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h2>Outreach: where to go first</h2><table id="rank"></table><div id="routes"></div><div id="mem"></div></div>
+  <div class="card"><h2>Transport and kit</h2><div id="kit"></div><div class="scroll"><table id="tr"></table></div></div>
+ </div>
+ <div class="card"><h2>Messages (held until approval)</h2><div id="msgs"></div></div>
+ <div class="card"><h2>3 · After the night: teach tomorrow's plan</h2>
+  <div class="row"><button id="outcome" disabled>Record tonight's outcome</button><span id="oc" class="muted"></span></div><div id="memtab"></div></div>
+ <div class="card"><h2>Audit ledger</h2><div class="scroll"><table id="ledger"></table></div></div>
+ <div class="card"><h2>Run details</h2><div id="metrics"></div></div>
+</div>
+</main>
+<footer>Cold Night AI Agent · Deepak Kumar, AI Architect · linkedin.com/in/deepak-k-3294084 · AI reasons about wording, code decides, a person approves.</footer>
+<script src="config.js"></script>
+<script>
+const API = window.COLDNIGHT_API || "";
+const $ = id => document.getElementById(id);
+let plan = null, ctx = null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(path, opt) {
+  const r = await fetch(API + path, opt && { method: opt.method, headers: {"Content-Type":"application/json"}, body: JSON.stringify(opt.body ?? {}) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || j.detail || r.statusText); return j;
+}
+async function init() {
+  try {
+    const s = await api("/api/scenarios");
+    $("scn").innerHTML = s.map(x => `<option value="${x.id}" data-note="${esc(x.note)}">${esc(x.title)}</option>`).join("");
+    const upd = () => $("note").textContent = $("scn").selectedOptions[0].dataset.note; $("scn").onchange = upd; upd();
+  } catch (e) { $("status").textContent = "API not reachable: " + e.message; }
+}
+$("run").onclick = async () => {
+  $("status").textContent = "Building…"; $("run").disabled = true;
+  try { const v = await api("/api/plans", { method: "POST", body: { scenarioId: $("scn").value, source: $("src").value } }); show(v); $("status").textContent = ""; }
+  catch (e) { $("status").textContent = e.message; } finally { $("run").disabled = false; }
+};
+function show(v) {
+  plan = v.plan; ctx = v.context; $("out").hidden = false;
+  const t = plan.trigger, lvl = t.level;
+  $("banner").className = "banner L-" + lvl;
+  $("banner").innerHTML = `${lvl.toUpperCase()} — ${esc(t.rationale)}<br><small>${esc(plan.notes.join(" · "))} · Plan ${plan.planId} · status <b>${plan.status}</b></small>`;
+  const b = plan.beds, u = b.unmatched.length, k = plan.transport.kit;
+  $("kpi").innerHTML = [[ctx.people ? Object.keys(ctx.people).length : 0, "people on the list"], [b.bedsOpen, "beds open"], [b.bedsUsed, "placed"], [u, "not placed"],
+    [k.sleepingBags, "sleeping bags"], [k.vanTrips, "van trips"], [plan.violations.length, "rule violations"]].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+  const pending = plan.status === "AwaitingApproval";
+  $("decide").hidden = lvl === "None";
+  $("nothing").hidden = lvl !== "None";
+  $("proposal").innerHTML = plan.contingencyProposal ? `<div class="warn"><b>Proposal:</b> ${esc(plan.contingencyProposal)}</div>` : (pending ? "<small class='muted'>No extra beds needed or available.</small>" : "");
+  ["approve","approveHall","reject"].forEach(i => $(i).disabled = !pending || plan.violations.length > 0);
+  $("approveHall").hidden = !plan.contingencyProposal;
+  $("decision").innerHTML = pending ? (plan.violations.length ? `<span class="no">Blocked: ${esc(plan.violations.join("; "))}</span>` : "") : `<span class="ok">Plan is ${plan.status}.</span>`;
+  const person = id => { const p = ctx.people[id]; return p ? `${id} · ${p.age} · ${p.gender}${p.pet ? " · pet" : ""}${p.stepFree ? " · step-free" : ""}${p.healthFlag ? " · health flag" : ""} · ${esc(ctx.zones[p.zone])}` : id; };
+  $("beds").innerHTML = "<tr><th>Person</th><th>Shelter</th><th>km</th></tr>" + b.assignments.map(a => `<tr><td>${person(a.personId)}</td><td>${esc(ctx.shelters[a.shelterId].name)}</td><td>${a.distanceKm}</td></tr>`).join("");
+  $("unm").innerHTML = "<tr><th>Person</th><th>Reason</th></tr>" + (b.unmatched.length ? b.unmatched.map(x => `<tr><td>${person(x.personId)}</td><td>${esc(x.reason)}</td></tr>`).join("") : "<tr><td colspan=2>Everyone is placed.</td></tr>");
+  const o = plan.outreach;
+  $("rank").innerHTML = "<tr><th>#</th><th>Area</th><th>Score</th><th>Why</th></tr>" + o.ranking.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.zoneName)}</td><td>${r.score}</td><td>${esc(r.why)}</td></tr>`).join("");
+  $("routes").innerHTML = o.routes.filter(r => r.stops.length).map(r => `<p><b>${r.teamId}:</b> ${r.stops.map(s => `${esc(s.zoneName)} (+${s.etaMinutes} min)`).join(" → ")}</p>`).join("");
+  $("mem").innerHTML = o.memoryInsights.length ? `<div class="warn"><b>Learned from past nights:</b><br>${o.memoryInsights.map(esc).join("<br>")}</div>` : "";
+  $("kit").innerHTML = `<p>${k.sleepingBags} sleeping bags · ${k.thermalPacks} thermal packs · ${k.hotDrinkRounds} hot-drink rounds · ${k.vanTrips} van trips</p>`;
+  $("tr").innerHTML = "<tr><th>Person</th><th>Mode</th><th>Van</th><th>To</th></tr>" + plan.transport.transfers.map(t => `<tr><td>${esc(t.personId)}</td><td>${t.mode}</td><td>${esc(t.vanId)}</td><td>${esc(ctx.shelters[t.shelterId].name)}</td></tr>`).join("");
+  $("msgs").innerHTML = plan.messages.length ? plan.messages.map(m => `<div class="msg"><b>${esc(m.audience)}</b> <span class="pill">${m.channel}</span> <span class="pill">${m.source}</span><br>${esc(m.body)}</div>`).join("") : "<small class='muted'>No messages: no activation.</small>";
+  const m = plan.metrics;
+  $("metrics").innerHTML = `<p>Total ${m.totalMs} ms · AI calls ${m.llmCalls} (rejected by verifier ${m.llmRejected}) · tokens ${m.promptTokens}+${m.completionTokens} · cost $${m.estimatedCostUsd}</p><p class="muted">${Object.entries(m.agentMs).map(([k, v]) => `${k} ${v} ms`).join(" · ")}</p>`;
+  $("outcome").disabled = !(plan.status === "Approved" && lvl !== "None"); loadLedger(); loadMemory();
+}
+async function decide(kind, hall) {
+  const who = $("who").value.trim(), note = $("note2").value.trim();
+  try {
+    const v = kind === "reject" ? await api(`/api/plans/${plan.planId}/reject`, { method: "POST", body: { approver: who, reason: note } })
+                                : await api(`/api/plans/${plan.planId}/approve`, { method: "POST", body: { approver: who, openContingency: hall, note } });
+    show(v);
+  } catch (e) { $("decision").innerHTML = `<span class="no">${esc(e.message)}</span>`; }
+}
+$("approve").onclick = () => decide("approve", false); $("approveHall").onclick = () => decide("approve", true); $("reject").onclick = () => decide("reject");
+$("outcome").onclick = async () => { try { const r = await api(`/api/plans/${plan.planId}/outcome`, { method: "POST" }); $("oc").textContent = `Recorded: ${r.zones} areas, ${r.bedsUsed}/${r.bedsOffered} beds used. Build the plan again to see what it learned.`; loadLedger(); loadMemory(); } catch (e) { $("oc").textContent = e.message; } };
+async function loadLedger() { const l = await api("/api/ledger?planId=" + plan.planId); $("ledger").innerHTML = "<tr><th>Time</th><th>Who</th><th>Action</th><th>Detail</th></tr>" + l.map(e => `<tr><td>${new Date(e.at).toLocaleTimeString()}</td><td>${esc(e.actor)}</td><td>${esc(e.action)}</td><td>${esc(e.detail)}</td></tr>`).join(""); }
+async function loadMemory() { const m = await api("/api/memory"); $("memtab").innerHTML = "<h3>What it has learned</h3><table><tr><th>Area</th><th>Nights</th><th>Reported</th><th>Found</th><th>Factor</th></tr>" + m.map(x => `<tr><td>${esc(x.zone)}</td><td>${x.nights}</td><td>${x.reported}</td><td>${x.found}</td><td>${x.factor}</td></tr>`).join("") + "</table>"; }
+// Demo links: index.html?autorun=hero[&source=replay][&approve=hall|plain]  (builds a plan, and optionally approves it, on load)
+init().then(async () => {
+  const q = new URLSearchParams(location.search); if (!q.get("autorun")) return;
+  $("scn").value = q.get("autorun"); if (q.get("source")) $("src").value = q.get("source");
+  await $("run").onclick();
+  if (q.get("approve") === "hall" && !$("approveHall").hidden) await decide("approve", true);
+  else if (q.get("approve") === "plain") await decide("approve", false);
+  if (q.get("outcome") && !$("outcome").disabled) await $("outcome").onclick();
+});
+</script></body></html>

@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.azure/
+web/
+docs/
+video/
+eval/
+tests/

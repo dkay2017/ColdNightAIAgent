@@ -1,0 +1,67 @@
+{
+  "registryAdminUser": "false",
+  "registrySku": "Basic",
+  "cosmosLocalAuthDisabled": "true",
+  "cosmosCapability": "EnableServerless",
+  "appInsightsLocalAuthDisabled": "true",
+  "keyVaultRbac": "true",
+  "openAiLocalAuthDisabled": "true",
+  "staticWebAppSku": "Standard",
+  "appSecrets": [
+    {
+      "keyVaultUrl": "https://kv-cn-6cwadiwfmzcow.vault.azure.net/secrets/appinsights-connection-string",
+      "name": "appinsights-conn"
+    }
+  ],
+  "apiEnvVarNames": [
+    {
+      "name": "AZURE_CLIENT_ID",
+      "secretRef": null
+    },
+    {
+      "name": "COSMOS__ENDPOINT",
+      "secretRef": null
+    },
+    {
+      "name": "MODEL__ENDPOINT",
+      "secretRef": null
+    },
+    {
+      "name": "MODEL__DEPLOYMENT",
+      "secretRef": null
+    },
+    {
+      "name": "TRIGGER__SWEP_C",
+      "secretRef": null
+    },
+    {
+      "name": "TRIGGER__SEVERE_C",
+      "secretRef": null
+    },
+    {
+      "name": "TRIGGER__NIGHTS",
+      "secretRef": null
+    },
+    {
+      "name": "APPLICATIONINSIGHTS_CONNECTION_STRING",
+      "secretRef": "appinsights-conn"
+    },
+    {
+      "name": "ASPNETCORE_URLS",
+      "secretRef": null
+    }
+  ],
+  "apiImage": "crcoldnight6cwadiwfmzcow.azurecr.io/cold-night/api-dec2026:azd-deploy-1796937219",
+  "apiMinReplicas": "1",
+  "modelDeployment": {
+    "capacity": 50,
+    "model": "gpt-4.1-mini",
+    "sku": "Standard",
+    "version": "2025-04-14"
+  },
+  "cosmosContainers": [
+    "ledger",
+    "memory",
+    "plans"
+  ]
+}

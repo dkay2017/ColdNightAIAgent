@@ -1,0 +1,53 @@
+# Azure Pipelines (YAML) — deploys the Cold Night infrastructure from infra/main.bicep.
+# GitHub users: the same steps are in .github/workflows/infra.yml.
+# One-time setup: create an Azure Resource Manager service connection named 'coldnight-arm' (workload identity federation).
+trigger:
+  branches: { include: [ main ] }
+  paths: { include: [ infra/** ] }
+pr:
+  paths: { include: [ infra/** ] }
+
+variables:
+  environmentName: dec2026
+  location: uksouth
+  staticWebAppLocation: centralus
+
+stages:
+  - stage: Validate
+    jobs:
+      - job: whatif
+        pool: { vmImage: ubuntu-latest }
+        steps:
+          - task: AzureCLI@2
+            displayName: Bicep build + what-if
+            inputs:
+              azureSubscription: coldnight-arm
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                az bicep build --file infra/main.bicep --stdout > /dev/null
+                az deployment sub what-if --location $(location) --name coldnight-whatif \
+                  --template-file infra/main.bicep \
+                  --parameters environmentName=$(environmentName) location=$(location) staticWebAppLocation=$(staticWebAppLocation)
+  - stage: Deploy
+    dependsOn: Validate
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: infra
+        environment: coldnight
+        pool: { vmImage: ubuntu-latest }
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: AzureCLI@2
+                  displayName: Deploy infrastructure
+                  inputs:
+                    azureSubscription: coldnight-arm
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      az deployment sub create --location $(location) --name coldnight-$(Build.BuildId) \
+                        --template-file infra/main.bicep \
+                        --parameters environmentName=$(environmentName) location=$(location) staticWebAppLocation=$(staticWebAppLocation)

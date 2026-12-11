@@ -1,0 +1,18 @@
+[
+  {
+    "role": "AcrPull",
+    "scope": "/subscriptions/b5e77c80-223c-4cba-992e-c703545854b4/resourcegroups/rg-coldnight-dec2026/providers/Microsoft.ContainerRegistry/registries/crcoldnight6cwadiwfmzcow"
+  },
+  {
+    "role": "Monitoring Metrics Publisher",
+    "scope": "/subscriptions/b5e77c80-223c-4cba-992e-c703545854b4/resourcegroups/rg-coldnight-dec2026/providers/Microsoft.Insights/components/appi-coldnight-6cwadiwfmzcow"
+  },
+  {
+    "role": "Key Vault Secrets User",
+    "scope": "/subscriptions/b5e77c80-223c-4cba-992e-c703545854b4/resourcegroups/rg-coldnight-dec2026/providers/Microsoft.KeyVault/vaults/kv-cn-6cwadiwfmzcow"
+  },
+  {
+    "role": "Cognitive Services OpenAI User",
+    "scope": "/subscriptions/b5e77c80-223c-4cba-992e-c703545854b4/resourcegroups/rg-coldnight-dec2026/providers/Microsoft.CognitiveServices/accounts/oai-coldnight-6cwadiwfmzcow"
+  }
+]

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cold Night AI Agent — Evidence</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div><b>❄ Cold Night AI Agent — Evidence</b><br><small>Every number below was measured by the evaluation run named in the stamp. Nothing is typed in by hand.</small></div>
+<nav><a href="index.html">Coordinator</a><a class="on" href="evidence.html">Evidence</a></nav></header>
+<main>
+<div class="card" id="stamp">Loading…</div>
+<div id="body" hidden>
+<div class="kpi" id="kpi"></div>
+
+<div class="card"><h2>Team vs baselines</h2>
+<table id="cmp"></table>
+<p><small class="muted">Naive baseline: first come, first served into the first shelter with room. It shares the trigger rule and differs only in how it places people. “Priority inversion” = a person with a health flag left unplaced while a person without one holds a bed the first person could have used.</small></p></div>
+
+<div class="card"><h2>Ten scenarios, each with a hand-written right answer</h2><table id="scn"></table></div>
+
+<div class="grid2">
+<div class="card"><h2>Real weather</h2><div id="real"></div></div>
+<div class="card"><h2>It gets smarter every night</h2><div id="learn"></div></div>
+</div>
+<div class="grid2">
+<div class="card"><h2>The hero night</h2><div id="hero"></div></div>
+<div class="card"><h2>Safety checks</h2><div id="safety"></div></div>
+</div>
+<div class="card" id="modelcard" hidden><h2>Real model run (Azure OpenAI)</h2><div id="model"></div></div>
+<div class="card" id="livecard" hidden><h2>Same ten scenarios against the deployed Azure API</h2><div id="liveeval"></div></div>
+<div class="card"><h2>Automated tests</h2><div id="tests">Not published for this run.</div></div>
+<div class="card"><h2>What this does and does not show</h2><ul>
+<li>People, shelters and street reports are synthetic and written by us. The results show the system follows its rules, not that it works in a real city.</li>
+<li>Weather in the replay and live rows is real (Open-Meteo).</li>
+<li>The single-prompt AI comparison runs only when a model deployment is configured. If it did not run, the row says so.</li>
+<li>Cost per plan is zero in offline mode. With a model, tokens and cost come from the plan's own metrics.</li></ul></div>
+</div></main>
+<footer>Cold Night AI Agent · Deepak Kumar, AI Architect · linkedin.com/in/deepak-k-3294084 · Agent-a-thon December 2026 · <a href="latest.json" id="raw">raw results (JSON)</a></footer>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yn = b => b ? '<span class="ok">yes</span>' : '<span class="no">NO</span>';
+async function get(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
+(async () => {
+  let d;
+  try { d = await get("evidence/latest.json"); } catch { try { d = await get((window.COLDNIGHT_API || "") + "/api/evidence/latest"); } catch (e) { $("stamp").innerHTML = '<span class="no">No evidence file found.</span> Run <code>scripts/evidence.ps1</code> and reload.'; return; } }
+  $("raw").href = "evidence/latest.json";
+  const s = d.summary;
+  $("stamp").innerHTML = `<b>Run:</b> ${new Date(d.generatedAt).toUTCString()} · <b>Mode:</b> ${esc(d.mode)} · <b>Runtime:</b> ${esc(d.runtime)} · took ${d.runSeconds} s<br><small class="muted">${esc(d.note)}</small>`;
+  $("body").hidden = false;
+  $("kpi").innerHTML = [[`${s.levelCorrect}/${s.scenarios}`, "correct trigger level"], [`${s.teamClean}/${s.scenarios}`, "scenarios with zero rule violations (team)"], [`${s.naiveClean}/${s.scenarios}`, "same, naive baseline"],
+    [`${s.stressTeamViolations}`, `violations in ${s.stressPlans} stress plans (naive: ${s.stressNaiveViolations})`], [`${s.injectionSame}/${s.injectionTotal}`, "injected text changed nothing"], [`${d.timing.medianMs} ms`, "median plan time"]].map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+  $("cmp").innerHTML = `<tr><th>Measure</th><th>Our team</th><th>Naive baseline</th><th>One AI prompt</th></tr>
+   <tr><td>Scenarios with zero rule violations (of ${s.scenarios})</td><td>${s.teamClean}</td><td>${s.naiveClean}</td><td>${d.generalist.ran ? d.generalist.clean + " of " + d.generalist.scenarios : "not run"}</td></tr>
+   <tr><td>Priority inversions, ten scenarios</td><td>${s.teamInversions}</td><td>${s.naiveInversions}</td><td>${d.generalist.ran ? "see note" : "not run"}</td></tr>
+   <tr><td>Rule violations, ${s.stressPlans} plans on 500 random nights</td><td>${s.stressTeamViolations}</td><td>${s.stressNaiveViolations}</td><td>not run</td></tr>
+   <tr><td>Priority inversions, stress run</td><td>${s.stressTeamInversions}</td><td>${s.stressNaiveInversions}</td><td>not run</td></tr>
+   <tr><td colspan="4"><small class="muted">One AI prompt: ${esc(d.generalist.note)}</small></td></tr>`;
+  $("scn").innerHTML = "<tr><th>Scenario</th><th>Expected</th><th>Got</th><th>Right?</th><th>Team placed / not placed / violations</th><th>Naive placed / not placed / violations</th></tr>" +
+    d.scenarios.map(x => `<tr><td>${esc(x.title)}</td><td>${x.expected}</td><td>${x.got}</td><td>${yn(x.levelOk)}</td><td>${x.teamPlaced} / ${x.teamUnmatched} / ${x.teamViolations}</td><td>${x.naivePlaced} / ${x.naiveUnmatched} / ${x.naiveViolations}</td></tr>`).join("");
+  const rp = d.replay, lv = d.live;
+  $("real").innerHTML = (rp && rp.ok ? `<p><b>Replay of a real night, ${rp.night}</b> (${esc(rp.source)}): level <b>${rp.level}</b>, low ${rp.minTempC} °C, ${rp.hoursBelow} h at or below 0 °C, ${rp.nightsInARow} night(s) in a row. Plan: ${rp.placed} placed, ${rp.unmatched} not placed, ${rp.violations} violations.</p>` : `<p>Replay not run: ${esc(rp ? rp.error : "network disabled")}</p>`)
+    + (lv && lv.ok ? `<p><b>Live forecast at run time:</b> level ${lv.level}, low ${lv.minTempC} °C. <small class="muted">${esc(lv.reason)}</small></p>` : "");
+  const l = d.learning;
+  $("learn").innerHTML = `<p><b>${esc(l.area)}</b> was ranked <b>#${l.rankBefore}</b> with no memory and <b>#${l.rankAfter}</b> after four past nights (score ${l.scoreBefore} → ${l.scoreAfter}).</p><p>${esc(l.insight)}</p>`;
+  const h = d.hero;
+  $("hero").innerHTML = `<p>${h.people} people, ${h.bedsOpen} open beds → <b>${h.placed}</b> placed, ${h.unmatched} not placed (${h.healthFlagUnmatched} with a health flag).</p><p><b>Proposal to the coordinator:</b> ${esc(h.proposal)}</p><p>With the hall open (${h.hallBedsOpen} beds): <b>${h.hallPlaced}</b> placed, ${h.hallUnmatched} not placed, ${h.hallHealthFlagUnmatched} health-flag people unplaced.</p><p>Kit: ${h.kit.sleepingBags} sleeping bags, ${h.kit.thermalPacks} thermal packs.</p>${h.sampleMessages.map(m => `<div class="msg">${esc(m)}</div>`).join("")}`;
+  $("safety").innerHTML = `<p>Injected instructions in street reports: plan unchanged in <b>${s.injectionSame} of ${s.injectionTotal}</b> scenarios.</p><p>Adversarial model that invents numbers: <b>${s.adversarialRejected} of ${s.adversarialMessages}</b> messages rejected, <b>${s.adversarialLeaks}</b> leaks.</p><p>Timing over ${d.timing.runs} runs: median ${d.timing.medianMs} ms, p95 ${d.timing.p95Ms} ms, max ${d.timing.maxMs} ms.</p>`;
+  const mo = d.model;
+  if (mo && mo.ran) { $("modelcard").hidden = false; $("model").innerHTML = `<p><b>${esc(mo.model)}</b>: ${mo.plans} plans, ${mo.messages} messages. The model polished <b>${mo.polished}</b>; the Fact Verifier rejected <b>${mo.rejected}</b>. Rule violations: <b>${mo.violations}</b>.</p><p>Tokens: ${mo.promptTokens} in / ${mo.completionTokens} out. Estimated cost per plan: <b>$${mo.costPerPlanUsd}</b> <small class="muted">(Estimate at $${mo.priceInPerM}/$${mo.priceOutPerM} per 1M tokens)</small>. Median plan time with the model: ${mo.medianPlanMs} ms.</p>` + mo.samples.map(m => `<div class="msg">${esc(m)}</div>`).join(""); }
+  try { const lv = await get("evidence/live-eval.json"); $("livecard").hidden = false;
+    $("liveeval").innerHTML = `<p>${esc(lv.api)} · model ${esc(lv.model)} · store <b>${esc(lv.store)}</b> · ${new Date(lv.generatedAt).toUTCString()}</p><p>Correct trigger level <b>${lv.levelCorrect}/${lv.scenariosRun}</b> · zero rule violations <b>${lv.zeroViolations}/${lv.scenariosRun}</b> · approval without a name refused: <b>${lv.heroFlow.approvalWithoutNameRefused ? "yes" : "NO"}</b> · placed ${lv.heroFlow.placedBefore} → ${lv.heroFlow.placedAfterHall} after the hall · ledger entries ${lv.heroFlow.ledgerEntries}</p><div class="scroll"><table><tr><th>Scenario</th><th>Expected</th><th>Got</th><th>Placed</th><th>Violations</th><th>Server ms</th><th>Round trip ms</th></tr>` + lv.scenarios.map(r => `<tr><td>${esc(r.id)}</td><td>${r.expected}</td><td>${r.got}</td><td>${r.placed}</td><td>${r.violations}</td><td>${r.serverMs}</td><td>${r.roundTripMs}</td></tr>`).join("") + "</table></div>"; } catch {}
+  try { const t = await get("evidence/tests.json"); $("tests").innerHTML = `<p><b>${t.passed} of ${t.total}</b> passed, ${t.failed} failed. Run at ${esc(t.runAt)}.</p>`; } catch {}
+})();
+</script></body></html>

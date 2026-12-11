@@ -1,0 +1,72 @@
+{
+ "api": "https://ca-coldnight-api-6cwadiwfmzcow.orangesky-ea14914f.uksouth.azurecontainerapps.io",
+ "web": "https://agreeable-flower-0adbb6410.5.azurestaticapps.net",
+ "ai": {
+  "dependency": 28,
+  "request": 7,
+  "trace": 34,
+  "customMetric": 298
+ },
+ "resources": [
+  {
+   "name": "swa-coldnight-6cwadiwfmzcow",
+   "type": "Microsoft.Web/staticSites"
+  },
+  {
+   "name": "id-coldnight-6cwadiwfmzcow",
+   "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+  },
+  {
+   "name": "log-coldnight-6cwadiwfmzcow",
+   "type": "Microsoft.OperationalInsights/workspaces"
+  },
+  {
+   "name": "cosmos-coldnight-6cwadiwfmzcow",
+   "type": "Microsoft.DocumentDB/databaseAccounts"
+  },
+  {
+   "name": "crcoldnight6cwadiwfmzcow",
+   "type": "Microsoft.ContainerRegistry/registries"
+  },
+  {
+   "name": "appi-coldnight-6cwadiwfmzcow",
+   "type": "Microsoft.Insights/components"
+  },
+  {
+   "name": "cae-coldnight-6cwadiwfmzcow",
+   "type": "Microsoft.App/managedEnvironments"
+  },
+  {
+   "name": "ca-coldnight-api-6cwadiwfmzcow",
+   "type": "Microsoft.App/containerApps"
+  },
+  {
+   "name": "kv-cn-6cwadiwfmzcow",
+   "type": "Microsoft.KeyVault/vaults"
+  },
+  {
+   "name": "caj-cn-watch-6cwadiwfmzcow",
+   "type": "Microsoft.App/jobs"
+  }
+ ],
+ "job": [
+  {
+   "status": "Succeeded"
+  },
+  {
+   "status": "Failed"
+  },
+  {
+   "status": "Failed"
+  }
+ ],
+ "sec": {
+  "acrAdmin": "false",
+  "cosmosLocalAuthDisabled": "true",
+  "appiLocalAuthDisabled": "true",
+  "kvRbac": "true",
+  "swaSku": "Standard",
+  "acrSku": "Basic"
+ },
+ "repo": ""
+}

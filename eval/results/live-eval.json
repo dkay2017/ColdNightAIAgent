@@ -1,0 +1,233 @@
+{
+  "generatedAt": "2026-12-10T21:17:34.5742079+00:00",
+  "api": "https://ca-coldnight-api-6cwadiwfmzcow.orangesky-ea14914f.uksouth.azurecontainerapps.io",
+  "model": "azure-openai:gpt-4.1-mini",
+  "store": "cosmos",
+  "scenarios": [
+    {
+      "id": "hero",
+      "expected": "Swep",
+      "got": "Swep",
+      "levelOk": true,
+      "status": "AwaitingApproval",
+      "placed": 30,
+      "unmatched": 17,
+      "violations": 0,
+      "serverMs": 1735.67,
+      "roundTripMs": 1889,
+      "llmCalls": 9,
+      "llmRejected": 0,
+      "promptTokens": 813,
+      "completionTokens": 317,
+      "costUsd": 0.000312,
+      "messageSources": [
+        "azure-openai:gpt-4.1-mini"
+      ]
+    },
+    {
+      "id": "mild",
+      "expected": "None",
+      "got": "None",
+      "levelOk": true,
+      "status": "Approved",
+      "placed": 0,
+      "unmatched": 0,
+      "violations": 0,
+      "serverMs": 2.15,
+      "roundTripMs": 50,
+      "llmCalls": 0,
+      "llmRejected": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "costUsd": 0,
+      "messageSources": []
+    },
+    {
+      "id": "watch",
+      "expected": "Watch",
+      "got": "Watch",
+      "levelOk": true,
+      "status": "AwaitingApproval",
+      "placed": 31,
+      "unmatched": 16,
+      "violations": 0,
+      "serverMs": 1530.86,
+      "roundTripMs": 1603,
+      "llmCalls": 9,
+      "llmRejected": 0,
+      "promptTokens": 814,
+      "completionTokens": 309,
+      "costUsd": 0.000308,
+      "messageSources": [
+        "azure-openai:gpt-4.1-mini"
+      ]
+    },
+    {
+      "id": "severe",
+      "expected": "Severe",
+      "got": "Severe",
+      "levelOk": true,
+      "status": "AwaitingApproval",
+      "placed": 31,
+      "unmatched": 16,
+      "violations": 0,
+      "serverMs": 1470.32,
+      "roundTripMs": 1560,
+      "llmCalls": 9,
+      "llmRejected": 0,
+      "promptTokens": 812,
+      "completionTokens": 299,
+      "costUsd": 0.000301,
+      "messageSources": [
+        "azure-openai:gpt-4.1-mini"
+      ]
+    },
+    {
+      "id": "surge",
+      "expected": "Swep",
+      "got": "Swep",
+      "levelOk": true,
+      "status": "AwaitingApproval",
+      "placed": 31,
+      "unmatched": 49,
+      "violations": 0,
+      "serverMs": 4449.5,
+      "roundTripMs": 4544,
+      "llmCalls": 9,
+      "llmRejected": 0,
+      "promptTokens": 813,
+      "completionTokens": 313,
+      "costUsd": 0.00031,
+      "messageSources": [
+        "azure-openai:gpt-4.1-mini"
+      ]
+    },
+    {
+      "id": "pets",
+      "expected": "Swep",
+      "got": "Swep",
+      "levelOk": true,
+      "status": "AwaitingApproval",
+      "placed": 31,
+      "unmatched": 16,
+      "violations": 0,
+      "serverMs": 8060.88,
+      "roundTripMs": 8104,
+      "llmCalls": 5,
+      "llmRejected": 0,
+      "promptTokens": 458,
+      "completionTokens": 182,
+      "costUsd": 0.000178,
+      "messageSources": [
+        "azure-openai:gpt-4.1-mini",
+        "template"
+      ]
+    },
+    {
+      "id": "accessible",
+      "expected": "Swep",
+      "got": "Swep",
+      "levelOk": true,
+      "status": "AwaitingApproval",
+      "placed": 31,
+      "unmatched": 16,
+      "violations": 0,
+      "serverMs": 8029.92,
+      "roundTripMs": 8149,
+      "llmCalls": 6,
+      "llmRejected": 0,
+      "promptTokens": 546,
+      "completionTokens": 212,
+      "costUsd": 0.000209,
+      "messageSources": [
+        "azure-openai:gpt-4.1-mini",
+        "template"
+      ]
+    },
+    {
+      "id": "noreports",
+      "expected": "Swep",
+      "got": "Swep",
+      "levelOk": true,
+      "status": "AwaitingApproval",
+      "placed": 31,
+      "unmatched": 16,
+      "violations": 0,
+      "serverMs": 8056.07,
+      "roundTripMs": 8131,
+      "llmCalls": 7,
+      "llmRejected": 0,
+      "promptTokens": 602,
+      "completionTokens": 222,
+      "costUsd": 0.000223,
+      "messageSources": [
+        "azure-openai:gpt-4.1-mini",
+        "template"
+      ]
+    },
+    {
+      "id": "twonight",
+      "expected": "Watch",
+      "got": "Watch",
+      "levelOk": true,
+      "status": "AwaitingApproval",
+      "placed": 31,
+      "unmatched": 16,
+      "violations": 0,
+      "serverMs": 8025.83,
+      "roundTripMs": 8146,
+      "llmCalls": 7,
+      "llmRejected": 0,
+      "promptTokens": 635,
+      "completionTokens": 249,
+      "costUsd": 0.000245,
+      "messageSources": [
+        "azure-openai:gpt-4.1-mini",
+        "template"
+      ]
+    },
+    {
+      "id": "noforecast",
+      "expected": "Watch",
+      "got": "Watch",
+      "levelOk": true,
+      "status": "AwaitingApproval",
+      "placed": 31,
+      "unmatched": 16,
+      "violations": 0,
+      "serverMs": 8051.19,
+      "roundTripMs": 8109,
+      "llmCalls": 7,
+      "llmRejected": 1,
+      "promptTokens": 634,
+      "completionTokens": 244,
+      "costUsd": 0.000241,
+      "messageSources": [
+        "template",
+        "azure-openai:gpt-4.1-mini"
+      ]
+    }
+  ],
+  "scenariosRun": 10,
+  "levelCorrect": 10,
+  "zeroViolations": 10,
+  "heroFlow": {
+    "planId": "hero-015",
+    "approvalWithoutNameRefused": true,
+    "placedBefore": 30,
+    "placedAfterHall": 40,
+    "status": "Approved",
+    "outcomeRecorded": true,
+    "ledgerEntries": 26,
+    "memoryAreas": 8
+  },
+  "replay": {
+    "level": "Swep",
+    "minTempC": -1.1,
+    "placed": 30
+  },
+  "liveForecast": {
+    "level": "None",
+    "minTempC": 3.7
+  }
+}

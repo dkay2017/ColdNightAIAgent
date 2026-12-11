@@ -1,0 +1,44 @@
+name: build-evaluate-deploy
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { id-token: write, contents: read }
+jobs:
+  test-and-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - run: dotnet build ColdNight.sln -c Release
+      - run: dotnet test tests/ColdNight.Tests -c Release --no-build
+      - name: Evaluation gate (fails the build if any scenario, rule or injection check fails)
+        run: dotnet run --project src/ColdNight.Eval -c Release -- --strict
+      - uses: actions/upload-artifact@v4
+        with: { name: evidence, path: eval/results }
+  deploy:
+    needs: test-and-evaluate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_ENV_NAME: ${{ vars.AZURE_ENV_NAME }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - uses: Azure/setup-azd@v2
+      - name: Log in (OIDC, no stored secrets)
+        run: |
+          azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider github --tenant-id "$AZURE_TENANT_ID"
+      - run: azd provision --no-prompt
+      - run: azd deploy --no-prompt
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          azd env get-values | ForEach-Object { if ($_ -match '^(\w+)="?(.*?)"?$') { Set-Item "env:$($Matches[1])" $Matches[2] } }
+          ./scripts/smoke-test.ps1

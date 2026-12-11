@@ -1,0 +1,37 @@
+30:        run: ../scripts/ps.sh ../scripts/set-web-config.ps1
+WARNING: PowerShell 7 (`pwsh`) commands found in project. Your computer only has PowerShell 5.1 (`powershell`) installed. azd will use `powershell` but errors may occur.
+To resolve warning, install `pwsh` (https://learn.microsoft.com/powershell/scripting/install/installing-powershell)
+
+
+Deploying services (azd deploy)
+
+  web: Packaging
+  api: Packaging
+  api: Publishing
+  web: Packaging (Installing npm dependencies)
+  api: Publishing (Packing remote build context)
+  api: Publishing (Uploading remote build context)
+  api: Publishing (Running remote build) [1s]
+  web: Packaging (Running npm package script)
+  web: Publishing
+  api: Deploying [1m0s]
+  api: Deploying (Updating container app revision) [1m0s]
+  api: Deploying (Waiting for container revision (15s)) [1m15s]
+  api: Deploying (Fetching endpoints for service) [1m19s]
+  api: Done [1m19s]
+  web: Deploying [1m13s]
+  web: Deploying (Retrieving deployment token) [1m13s]
+  web: Deploying (swa cli deploy) [1m14s]
+  web: Deploying (Verifying deployment) [2m24s]
+  web: Deploying (Fetching endpoints for static web app) [2m25s]
+  web: Done [2m26s]
+- Endpoint: https://ca-coldnight-api-6cwadiwfmzcow.orangesky-ea14914f.uksouth.azurecontainerapps.io/ 
+
+- Endpoint: https://agreeable-flower-0adbb6410.5.azurestaticapps.net/ 
+
+
+SUCCESS: Your application was deployed to Azure in 2 minutes 32 seconds.
+You can view the resources created under the resource group rg-coldnight-dec2026 in Azure Portal:
+https://portal.azure.com/#@/resource/subscriptions/b5e77c80-223c-4cba-992e-c703545854b4/resourceGroups/rg-coldnight-dec2026/overview
+
+[exited with code 0]

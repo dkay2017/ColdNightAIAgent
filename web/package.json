@@ -1,0 +1,6 @@
+{
+  "name": "coldnight-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cold Night AI Agent: static dashboard and evidence page (no build step)."
+}

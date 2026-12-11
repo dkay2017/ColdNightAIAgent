@@ -1,0 +1,7 @@
+{
+  "args": [
+    "--watch"
+  ],
+  "image": "crcoldnight6cwadiwfmzcow.azurecr.io/cold-night/api-dec2026:azd-deploy-1796937219",
+  "schedule": "*/30 * * * *"
+}

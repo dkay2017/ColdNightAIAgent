@@ -1,0 +1,38 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# azd / Azure local state
+.azure/
+*.env
+local.settings.json
+
+# secrets / local data
+*.pem
+*.key
+data/*.json
+
+# generated evaluation scratch
+eval/gate/
+
+# not part of the repository: video assets (large), session notes, PDF build tooling, superseded document versions
+video/
+*.mp4
+*.webm
+*.wav
+*.m4a
+docs/CONTEXT.md
+docs/progress-STATUS.md
+docs/build-tools/
+docs/archieve/
+
+# OS / editor / python
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# bicep output
+infra/main.json
